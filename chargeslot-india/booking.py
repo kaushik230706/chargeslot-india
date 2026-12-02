@@ -8,7 +8,7 @@ FEE = 20  # booking fee in Rs, adjusted in the charging bill (dummy payments onl
 
 # Sample data (name, area, lat, lng, connector, price, slots). Not real operators.
 STATIONS = [
-    ("ChargeSlot Madhapur", "Madhapur", 17.4510, 78.3880, "CCS2 60 kW", "Rs 18/kWh", 4),
+    ("ChargeSlot Madhapur", "Madhapur", 17.4510, 78.3880, "CCS2 60 kW", "Rs 17/kWh", 4),
     ("ChargeSlot Durgam Cheruvu", "Durgam Cheruvu", 17.4370, 78.3920, "CCS2 30 kW", "Rs 16/kWh", 3),
     ("ChargeSlot HITEC City", "HITEC City", 17.4435, 78.3772, "Type 2 7 kW", "Rs 14/kWh", 5),
     ("ChargeSlot Jubilee Hills", "Jubilee Hills", 17.4325, 78.4070, "CCS2 50 kW", "Rs 17/kWh", 2),
