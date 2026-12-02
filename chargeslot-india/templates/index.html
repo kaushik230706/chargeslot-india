@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ChargeSlot India – Find. Book. Charge.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#12233a;--teal:#0c7c82;--tealbg:#d7f0ef;--gold:#f2a900;--goldbg:#fff0c2;--red:#c8453b;--redbg:#fbe0dd;--sky:#e9f0f5;--card:#fff;--mu:#5c6b7a;--bd:#d6e0e8}
+*{box-sizing:border-box}
+body{margin:0;display:flex;flex-direction:column;height:100vh;font:15px/1.45 Sora,system-ui,sans-serif;color:var(--ink);background:var(--sky)}
+header{background:var(--ink);color:#fff;padding:12px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:4px solid var(--gold)}
+.logo{width:42px;height:42px}h1{margin:0;font-size:20px;line-height:1.1}.tag{color:#9fb6cc;font-size:13px}.sp{flex:1}
+.hb{background:transparent;color:#fff;border:1px solid #4c6785;border-radius:99px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+.hb:hover,.hb:focus-visible{background:#22395a;outline:2px solid var(--gold)}
+.chip{font-size:12px;padding:4px 10px;border-radius:99px;background:#22395a;color:#fff}.chip.bad{background:var(--red)}
+.steps{display:flex;gap:18px;overflow-x:auto;padding:8px 18px;background:#fff;border-bottom:1px solid var(--bd);font-size:13px;color:var(--mu);white-space:nowrap}
+main{flex:1;min-height:0;display:grid;grid-template-columns:400px 1fr}
+aside{overflow-y:auto;padding:12px}#map{height:100%}
+@media(max-width:820px){body{height:auto}main{grid-template-columns:1fr}#map{height:46vh;order:-1}aside{overflow:visible}}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:10px}
+.card.act{border:2px solid var(--teal)}
+.row{display:flex;justify-content:space-between;gap:8px;cursor:pointer}.r{text-align:right}
+.mu{color:var(--mu);font-size:13px}.far{color:var(--red)}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.slot{border:0;border-radius:8px;padding:9px;text-align:left;font:inherit;font-size:13px;cursor:pointer}.slot b{display:block}
+.free{background:var(--tealbg);color:#075459}.soon{background:var(--goldbg);color:#6b4a00}.busy{background:var(--redbg);color:#8a2b24}.mine{background:var(--ink);color:#fff}
+.notice{background:var(--goldbg);color:#5b3f00;border-radius:8px;padding:9px 11px;margin:8px 0;font-size:13px;font-weight:600}
+.code{font-size:38px;font-weight:700;letter-spacing:10px;color:var(--teal)}
+.timer{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums}
+.row2{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+input{width:110px;font:inherit;font-size:20px;letter-spacing:6px;text-align:center;border:1px solid var(--bd);border-radius:8px;padding:8px}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:8px;padding:10px 14px;font:inherit;font-weight:600;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--red);border:1px solid var(--red)}.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--bd)}
+.pin{width:34px;height:34px;border-radius:50%;background:var(--teal);color:#fff;border:3px solid #fff;display:grid;place-items:center;font-weight:700;box-shadow:0 2px 8px #0006}.pin.no{background:var(--red)}
+.you{font-size:28px;filter:drop-shadow(0 2px 3px #0008)}
+.test{background:var(--goldbg);color:#5b3f00;border-radius:8px;padding:6px 10px;font-size:12px;font-weight:600;margin-bottom:8px}
+.tabs2{display:flex;gap:6px;margin:10px 0}.tb{flex:1;padding:8px;border:1px solid var(--bd);background:#fff;border-radius:8px;font:inherit;cursor:pointer}.tb.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.sheet input{width:100%;letter-spacing:normal;font-size:16px;text-align:left;margin-top:6px}.chips{display:flex;gap:6px;margin:8px 0}
+.sg{border:1px solid var(--bd);background:#fff;border-radius:99px;padding:4px 10px;font:inherit;font-size:12px;cursor:pointer}
+.okpay{font-size:20px;font-weight:700;color:var(--teal);margin:6px 0}
+.modal{position:fixed;inset:0;background:#0007;display:flex;align-items:center;justify-content:center;z-index:2000;padding:14px}.modal[hidden]{display:none}
+.sheet{background:#fff;border-radius:14px;padding:16px;width:100%;max-width:400px}.sheet h3{margin:0 0 8px}.acts{display:flex;gap:8px;margin-top:12px}.acts .btn{flex:1}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;max-width:90%;opacity:0;transition:opacity .25s;pointer-events:none;z-index:3000;text-align:center}#toast.show{opacity:1}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+</style></head><body>
+<header>
+<svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#f2a900"/><path d="M27 6 13 27h10l-2 15 14-21H25z" fill="#12233a"/></svg>
+<div><h1>ChargeSlot India</h1><div class="tag">Find. Book. Charge.</div></div><div class="sp"></div>
+<span id="strikes" class="chip"></span>
+<button class="hb" id="gps">My GPS</button><button class="hb" id="near">Madhapur</button><button class="hb" id="far">Old City (far)</button>
+</header>
+<div class="steps"><span>🔎 Find a station</span><span>⚡ Pick a free slot</span><span>💳 Confirm and pay</span><span>🔑 Enter your code</span><span>🔋 Start charging</span></div>
+<main><aside><div id="bk"></div><div id="list"></div></aside><div id="map"></div></main>
+<div id="cm" class="modal" hidden><div class="sheet" role="dialog" aria-modal="true"><h3 id="cmt">Confirm booking?</h3><div id="cmb"></div><div class="acts" id="acts"></div></div></div>
+<div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),uid=localStorage.uid||(localStorage.uid=Math.random().toString(36).slice(2));
+const NEAR=[17.4486,78.3908],FAR=[17.3616,78.4747],KEY="__GMAPS_KEY__",GM=!!KEY&&!KEY.startsWith("__");
+let me={lat:NEAR[0],lng:NEAR[1]},S=null,sel=null,sigL="",sigB="",marks={},pend=null,quiet=false,prevStrikes=0,bk=null,ready=false,pay={method:"upi"},map,you,ring;
+const load=(src,css)=>new Promise((ok,no)=>{const e=document.createElement(css?"link":"script");if(css)e.rel="stylesheet";e[css?"href":"src"]=src;e.onload=ok;e.onerror=no;document.head.appendChild(e)});
+async function mapInit(){
+  if(GM){
+    window.gm_authFailure=()=>{alert("Google Maps rejected the API key. Opening the free OpenStreetMap view instead.");location.href="/?map=osm"};
+    await load(`https://maps.googleapis.com/maps/api/js?key=${KEY}`);
+    const c={lat:NEAR[0],lng:NEAR[1]};
+    map=new google.maps.Map($("#map"),{center:c,zoom:14,streetViewControl:false,mapTypeControl:false});
+    you=new google.maps.Marker({map,position:c,draggable:true,zIndex:9,title:"You. Drag me to test the 2 km rule.",icon:{path:google.maps.SymbolPath.CIRCLE,scale:17,fillColor:"#fff",fillOpacity:1,strokeColor:"#12233a",strokeWeight:3},label:{text:"🚗",fontSize:"18px"}});
+    ring=new google.maps.Circle({map,center:c,radius:2000,strokeColor:"#0c7c82",strokeWeight:2,fillColor:"#0c7c82",fillOpacity:.1,clickable:false});
+    you.addListener("drag",e=>ring.setCenter(e.latLng));
+    you.addListener("dragend",()=>{const p=you.getPosition();me={lat:p.lat(),lng:p.lng()};poll()});
+  }else{
+    await load("https://unpkg.com/leaflet@1.9.4/dist/leaflet.css",1);await load("https://unpkg.com/leaflet@1.9.4/dist/leaflet.js");
+    map=L.map("map").setView(NEAR,14);
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap contributors"}).addTo(map);
+    you=L.marker(NEAR,{draggable:true,icon:L.divIcon({className:"",html:'<div class="you">🚗</div>',iconSize:[34,34],iconAnchor:[17,17]})}).addTo(map).bindTooltip("You. Drag me to test the 2 km rule.");
+    ring=L.circle(NEAR,{radius:2000,color:"#0c7c82",weight:2,dashArray:"6 6",fillOpacity:.08}).addTo(map);
+    you.on("drag",e=>ring.setLatLng(e.latlng));
+    you.on("dragend",()=>{const p=you.getLatLng();me={lat:p.lat,lng:p.lng};poll()});
+  }
+  ready=true}
+function setMe(lat,lng,z){me={lat,lng};
+  if(GM){you.setPosition({lat,lng});ring.setCenter({lat,lng});map.setCenter({lat,lng});map.setZoom(z)}
+  else{you.setLatLng([lat,lng]);ring.setLatLng([lat,lng]);map.setView([lat,lng],z)}
+  poll()}
+function panTo(lat,lng){GM?map.panTo({lat,lng}):map.panTo([lat,lng])}
+function pin(st,onclick){
+  const k=String(st.free);let m=marks[st.id];
+  if(m&&m.k===k)return;
+  if(GM){
+    const icon={path:google.maps.SymbolPath.CIRCLE,scale:16,fillColor:st.free?"#0c7c82":"#c8453b",fillOpacity:1,strokeColor:"#fff",strokeWeight:3},label={text:k,color:"#fff",fontWeight:"700"};
+    if(!m){m=marks[st.id]=new google.maps.Marker({map,position:{lat:st.lat,lng:st.lng},title:st.name,icon,label});m.addListener("click",onclick)}
+    else{m.setIcon(icon);m.setLabel(label)}
+  }else{
+    const ic=L.divIcon({className:"",html:`<div class="pin ${st.free?"":"no"}">${k}</div>`,iconSize:[34,34],iconAnchor:[17,17]});
+    if(!m){m=marks[st.id]=L.marker([st.lat,st.lng],{icon:ic}).addTo(map).bindTooltip(st.name);m.on("click",onclick)}else m.setIcon(ic);
+  }
+  m.k=k}
+$("#near").onclick=()=>setMe(NEAR[0],NEAR[1],14);
+$("#far").onclick=()=>setMe(FAR[0],FAR[1],12);
+$("#gps").onclick=()=>navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>setMe(p.coords.latitude,p.coords.longitude,14),()=>toast("Could not read GPS. Use the demo buttons.")):toast("GPS is not supported here.");
+const fmt=s=>{s=Math.max(0,Math.ceil(s));return String(s/60|0).padStart(2,"0")+":"+String(s%60).padStart(2,"0")};
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("show");clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove("show"),4000)}
+async function api(p,body){
+  const o=body?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({uid,lat:me.lat,lng:me.lng,...body})}:{};
+  const r=await fetch("/api/"+p+(body?"":`?uid=${uid}&lat=${me.lat}&lng=${me.lng}`),o);
+  const j=await r.json();if(!r.ok)throw new Error(j.error||"Something went wrong.");return j}
+async function act(p,body,ok){try{await api(p,body);if(ok)toast(ok)}catch(e){toast(e.message)}await poll()}
+async function poll(){try{S=await api("state");render()}catch(e){}}
+function render(){
+  const b=S.booking,T=Date.now()/1000,sp=S.speed;
+  $("#strikes").textContent=`Cancels/misses today: ${S.strikes}/${S.max_strikes}`;
+  $("#strikes").classList.toggle("bad",S.strikes>=S.max_strikes);
+  if(!b&&bk&&bk.state==="held"&&S.strikes>prevStrikes&&!quiet)toast("Released: charging did not start within 15 min. Counted as a miss and the booking fee is not refunded.");
+  quiet=false;prevStrikes=S.strikes;
+  bk=b&&{state:b.state,sp,startAt:T+b.to_start/sp,expAt:T+b.to_expire/sp,began:T-b.elapsed/sp};
+  if(ready)S.stations.forEach(st=>pin(st,()=>{sel=st.id;sigL="";render();document.querySelector(`[data-st="${st.id}"]`)?.scrollIntoView({behavior:"smooth",block:"center"})}));
+  const sl=JSON.stringify([sel,S.stations.map(s=>[s.id,s.distance_km,s.slots.map(x=>x.status)])]);
+  if(sl!==sigL){sigL=sl;renderList(T,sp)}
+  const sb=JSON.stringify(b&&[b.state,b.code,b.slot,b.station]);
+  if(sb!==sigB){sigB=sb;renderBook()}
+  tickT()}
+function renderList(T,sp){
+  $("#list").innerHTML=S.stations.map(st=>{
+    const far=st.distance_km>S.radius_km;
+    return `<div class="card"><div class="row" data-st="${st.id}"><div><b>${st.name}</b><div class="mu">${st.area}</div><div class="mu">${st.connector}, ${st.price}</div></div><div class="r"><b class="${far?"far":""}">${st.distance_km} km</b><div class="mu">${st.free} of ${st.slots.length} free</div></div></div>`+
+    (sel===st.id?`<div class="slots">${st.slots.map(x=>{
+      const t={free:"Free. Tap to book",soon:`Frees in <i data-t="${T+x.secs/sp}"></i>`,busy:`Busy, <i data-t="${T+x.secs/sp}"></i> left`,mine:"Your slot"}[x.status];
+      return `<button class="slot ${x.status}" data-sl="${st.id}:${x.id}"><b>${x.label}</b>${t}</button>`}).join("")}</div>${far?`<div class="mu far" style="margin-top:8px">Too far to book. Move within ${S.radius_km} km.</div>`:""}`:"")+`</div>`}).join("")}
+$("#list").onclick=e=>{
+  const k=e.target.closest("[data-sl]");
+  if(k){const[a,b]=k.dataset.sl.split(":");return ask(+a,b)}
+  const c=e.target.closest("[data-st]");
+  if(c){const id=+c.dataset.st;sel=sel===id?null:id;sigL="";render();{const q=S.stations.find(s=>s.id===id);panTo(q.lat,q.lng)}}};
+function ask(sid,slot){
+  const st=S.stations.find(s=>s.id===sid),x=st.slots.find(s=>s.id===slot);
+  if(x.status==="mine")return;
+  if(S.booking)return toast("You already have an active booking.");
+  if(S.strikes>=S.max_strikes)return toast("Daily limit reached. Booking resets at midnight IST.");
+  if(st.distance_km>S.radius_km)return toast(`You are ${st.distance_km} km away. Booking opens within ${S.radius_km} km.`);
+  if(x.status==="busy")return toast("Too early: this slot frees in more than 15 min.");
+  pend={sid,slot};
+  $("#cmt").textContent="Confirm booking?";
+  $("#cmb").innerHTML=`<b>${st.name}</b><div class="mu">${st.connector}, ${st.price}</div><p><b>${x.label}</b>, ${st.distance_km} km away</p><p>${x.status==="soon"?`This slot frees in <b>${fmt(x.secs/S.speed)}</b>. Your 15 min hold starts then.`:"Your slot is held for <b>15 min</b>, starting now."}</p><div class="notice">Start charging within 15 min or the slot is released automatically and counts as a miss (${S.strikes} of ${S.max_strikes} used today). The ₹${S.fee} booking fee is adjusted in your charging bill, but not refunded if you cancel or miss.</div>`;
+  $("#acts").innerHTML=`<button class="btn alt" id="no">Go back</button><button class="btn" id="yes">Continue to payment</button>`;
+  $("#no").onclick=closeM;$("#yes").onclick=payStep;
+  $("#cm").hidden=false}
+function closeM(){$("#cm").hidden=true;pend=null}
+function setMethod(m){
+  pay.method=m;
+  document.querySelectorAll(".tb").forEach(b=>b.classList.toggle("on",b.dataset.m===m));
+  $("#pf").innerHTML=m==="upi"?`<input id="ref" placeholder="yourname@okaxis" autocomplete="off" aria-label="UPI ID"><div class="chips"><button class="sg" data-s="@okaxis">Google Pay</button><button class="sg" data-s="@ybl">PhonePe</button><button class="sg" data-s="@paytm">Paytm</button></div><div class="mu">Test: any name@bank works. name@fail is declined.</div>`
+   :`<input id="cn" placeholder="4242 4242 4242 4242" inputmode="numeric" aria-label="Card number"><div class="row2"><input placeholder="MM/YY" aria-label="Expiry" style="width:48%"><input placeholder="CVV" aria-label="CVV" style="width:48%"></div><div class="mu">Test card 4242 4242 4242 4242 succeeds. 4000 0000 0000 0002 is declined.</div>`;
+  document.querySelectorAll(".sg").forEach(b=>b.onclick=()=>{const i=$("#ref");i.value=(i.value.split("@")[0]||"yourname")+b.dataset.s})}
+function payStep(){
+  const st=S.stations.find(s=>s.id===pend.sid);
+  $("#cmt").textContent="Pay booking fee";
+  $("#cmb").innerHTML=`<div class="test">TEST MODE: no real money is charged.</div><div class="row" style="cursor:default"><span>${st.name}</span><b>₹${S.fee}</b></div><div class="mu">Booking fee, adjusted in your charging bill.</div><div class="tabs2"><button class="tb" data-m="upi">UPI</button><button class="tb" data-m="card">Card</button></div><div id="pf"></div><div id="perr" class="far" style="min-height:22px"></div>`;
+  $("#acts").innerHTML=`<button class="btn alt" id="pno">Cancel</button><button class="btn" id="paybtn">Pay ₹${S.fee}</button>`;
+  document.querySelectorAll(".tb").forEach(b=>b.onclick=()=>setMethod(b.dataset.m));
+  setMethod("upi");
+  $("#pno").onclick=closeM;
+  $("#paybtn").onclick=async()=>{
+    const ref=pay.method==="upi"?$("#ref").value:$("#cn").value,btn=$("#paybtn"),p=pend;
+    $("#perr").textContent="";btn.disabled=true;btn.textContent="Contacting your bank...";
+    try{
+      await api("book",{sid:p.sid,slot:p.slot,method:pay.method,ref});
+      $("#cmb").innerHTML=`<div class="okpay">✔ Payment successful</div><div class="mu">Booked! Arrive within 15 min and start charging, or your slot will be released.</div>`;
+      $("#acts").innerHTML="";
+      setTimeout(()=>{closeM();toast("Booked! Arrive within 15 min and start charging, or your slot will be released.");poll()},1500);
+    }catch(e){$("#perr").textContent=e.message;btn.disabled=false;btn.textContent=`Pay ₹${S.fee}`}
+    poll()}}
+function renderBook(){
+  const b=S.booking,el=$("#bk");
+  if(!b){el.innerHTML="";return}
+  if(b.state==="charging"){
+    el.innerHTML=`<div class="card act"><b>Charging at ${b.station}</b><div class="mu">${b.slot}. The ₹${b.fee} booking fee is adjusted in your bill.</div><div class="timer" id="tm"></div><div class="row2"><button class="btn" id="stop">Stop charging</button></div></div>`;
+    $("#stop").onclick=()=>act("stop",{},"Charging stopped.");return}
+  el.innerHTML=`<div class="card act"><div class="row" style="cursor:default"><b>${b.station}</b><span class="chip" style="background:var(--ink)">${b.slot}</span></div><div class="notice">⏱ Booked! Arrive within 15 minutes and start charging. If you don’t arrive in time, your booking is released automatically and counts as a miss.</div><div class="mu">Paid ₹${b.fee} by ${b.method.toUpperCase()}, ref ${b.txn}</div><div class="mu">Your start code</div><div class="code">${b.code}</div><div class="mu" id="lb"></div><div class="timer" id="tm"></div><div class="row2"><input id="ci" inputmode="numeric" maxlength="4" placeholder="0000" aria-label="Code"><button class="btn" id="go">Start charging</button><button class="btn ghost" id="cx">Cancel booking</button></div><div class="mu">Demo: this box stands in for the keypad on the charger.</div></div>`;
+  $("#go").onclick=()=>act("start",{code:$("#ci").value.trim()},"Code accepted. Charging started.");
+  $("#cx").onclick=()=>{quiet=true;act("cancel",{},"Booking cancelled. It counts toward your 3 per day and the booking fee is not refunded.")}}
+function tickT(){
+  const n=Date.now()/1000;
+  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=fmt(+e.dataset.t-n));
+  if(bk&&$("#tm")){
+    if(bk.state==="charging")$("#tm").textContent=fmt((n-bk.began)*bk.sp);
+    else{const w=n<bk.startAt;$("#lb").textContent=w?"Slot frees in":"Released if you haven’t started in";$("#tm").textContent=fmt((w?bk.startAt-n:bk.expAt-n)*bk.sp)}}}
+setInterval(tickT,1000);setInterval(poll,2000);mapInit().catch(()=>toast("The map could not load. Check your internet connection.")).then(poll);
+</script></body></html>
